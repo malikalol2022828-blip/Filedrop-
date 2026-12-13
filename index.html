@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FileDrop — обмен файлами</title>
+
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FileDrop">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div class="logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19h16"/></svg>
+        <span>FileDrop</span>
+      </div>
+      <div class="top-actions">
+        <button id="installBtn" class="icon-btn install" title="Установить приложение" aria-label="Установить приложение" hidden>⤓</button>
+        <button id="themeBtn" class="icon-btn" title="Сменить тему" aria-label="Сменить тему">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="drop" class="drop" tabindex="0" role="button" aria-label="Загрузить файлы">
+      <div class="drop-icon">⬆</div>
+      <h1><span class="only-mouse">Перетащите файлы сюда</span><span class="only-touch">Отправьте файлы</span></h1>
+      <p class="only-mouse">или <span class="link">выберите на устройстве</span> — фото, видео, документы, архивы</p>
+      <p class="only-touch">Фото, видео, документы, архивы</p>
+      <div class="drop-buttons">
+        <button type="button" id="pickBtn" class="btn-primary">📁 Выбрать файлы</button>
+        <button type="button" id="cameraBtn" class="btn-secondary only-touch">📷 Снять фото/видео</button>
+      </div>
+      <p class="hint" id="limitHint"></p>
+      <input id="fileInput" type="file" multiple hidden>
+      <input id="cameraInput" type="file" accept="image/*,video/*" capture="environment" hidden>
+    </section>
+
+    <section id="queue" class="queue" hidden></section>
+
+    <section class="toolbar">
+      <h2>Файлы <span id="count" class="badge">0</span></h2>
+      <input id="search" class="search" type="search" placeholder="Поиск по имени…">
+      <div class="filters" id="filters">
+        <button data-kind="all" class="chip active">Все</button>
+        <button data-kind="image" class="chip">Фото</button>
+        <button data-kind="video" class="chip">Видео</button>
+        <button data-kind="audio" class="chip">Аудио</button>
+        <button data-kind="other" class="chip">Прочее</button>
+      </div>
+    </section>
+
+    <section id="grid" class="grid"></section>
+    <p id="empty" class="empty" hidden>Пока нет файлов. Загрузите первый!</p>
+  </main>
+
+  <button id="fab" class="fab" aria-label="Загрузить файлы" title="Загрузить файлы">＋</button>
+
+  <div id="viewer" class="viewer" hidden>
+    <button class="viewer-close" id="viewerClose" aria-label="Закрыть">✕</button>
+    <button class="viewer-nav prev" id="viewerPrev" aria-label="Предыдущий">‹</button>
+    <button class="viewer-nav next" id="viewerNext" aria-label="Следующий">›</button>
+    <div class="viewer-body" id="viewerBody"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
